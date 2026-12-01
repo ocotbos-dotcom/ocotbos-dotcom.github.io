@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPIRIT ATLAS — профессиональная база знаний</title>
+<style>
+:root{--bg:#111311;--panel:#191d19;--panel2:#20251f;--line:#343b31;--text:#f0eee5;--muted:#a6aa9d;--gold:#c7a66a;--gold2:#e1c58f;--green:#78856c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:sticky;top:0;background:#111311ed;backdrop-filter:blur(12px);z-index:5}
+.brand{font-family:Georgia,serif;letter-spacing:.18em;font-size:19px}.brand span{color:var(--gold)}
+.header-note{font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.hero{padding:76px 5vw 60px;background:linear-gradient(110deg,#171c16 0%,#111311 65%);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #c7a66a22;border-radius:50%;right:8%;top:-190px;box-shadow:0 0 0 35px #c7a66a08,0 0 0 75px #c7a66a05}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+h1{font:normal clamp(38px,6vw,72px)/1.02 Georgia,serif;max-width:760px;margin:20px 0}
+.hero p{color:var(--muted);max-width:560px;line-height:1.7;font-size:15px}
+.hero-meta{display:flex;gap:28px;margin-top:35px;color:var(--muted);font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+main{padding:44px 5vw 80px;max-width:1600px;margin:auto}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:12px 17px;cursor:pointer;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+.tab:hover,.tab.active{border-color:var(--gold);color:var(--gold2);background:#c7a66a0c}
+.search{background:var(--panel);border:1px solid var(--line);padding:12px 15px;color:var(--text);min-width:220px;outline:none}
+.search:focus{border-color:var(--gold)}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:28px}
+.sidebar,.content{background:var(--panel);border:1px solid var(--line)}
+.sidebar{padding:23px 18px;height:max-content}
+.side-title{font-size:10px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin:0 0 17px}
+.category-list{display:flex;flex-direction:column;gap:3px}
+.category{border:0;background:transparent;color:var(--muted);text-align:left;padding:10px 11px;cursor:pointer;font-size:13px;line-height:1.35;display:flex;justify-content:space-between;gap:8px}
+.category:hover,.category.active{background:var(--panel2);color:var(--gold2)}
+.category small{color:#777e70;font-size:10px}
+.content{padding:clamp(22px,4vw,46px);min-height:500px}
+.content-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:25px;margin-bottom:28px}
+.content h2{font:normal clamp(28px,4vw,43px) Georgia,serif;margin:8px 0 10px}
+.content-intro{color:var(--muted);line-height:1.65;max-width:650px;font-size:14px}
+.count{color:var(--gold);font:24px Georgia,serif}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.article{border:1px solid var(--line);padding:20px;background:#171b17;min-height:145px;cursor:pointer;transition:.2s}
+.article:hover{border-color:#9c8458;transform:translateY(-2px)}
+.article .tag{font-size:9px;color:var(--gold);letter-spacing:.18em;text-transform:uppercase}
+.article h3{font:normal 21px Georgia,serif;margin:13px 0 8px}
+.article p{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
+.article-detail{margin-top:22px;padding:24px;border-left:2px solid var(--gold);background:var(--panel2);display:none}
+.article-detail.open{display:block}
+.article-detail h3{font:normal 25px Georgia,serif;margin:0 0 12px}
+.article-detail p{color:#c0c3b9;line-height:1.75;font-size:14px}
+.footer{border-top:1px solid var(--line);padding:25px 5vw;color:#73796e;font-size:10px;letter-spacing:.13em;text-transform:uppercase;display:flex;justify-content:space-between}
+.empty{color:var(--muted);padding:25px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{padding:18px}.category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:55px}.header-note{display:none}}
+@media(max-width:560px){header{padding:0 20px}.hero,main{padding-left:20px;padding-right:20px}.toolbar{align-items:stretch}.search{width:100%}.cards{grid-template-columns:1fr}.hero-meta{gap:14px;flex-wrap:wrap}.content-top{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="brand">SPIRIT <span>ATLAS</span></div><div class="header-note">Профессиональная база знаний · Барная культура</div></header>
+<section class="hero">
+  <div class="eyebrow">Knowledge · Craft · Heritage</div>
+  <h1>Искусство крепких<br>напитков и миксологии</h1>
+  <p>Рабочая библиотека для изучения категорий алкоголя, технологий производства, истории смешанных напитков и профессиональной литературы.</p>
+  <div class="hero-meta"><span>01 / Спирты</span><span>02 / Производство</span><span>03 / История</span><span>04 / Книги</span></div>
+</section>
+<main>
+  <div class="toolbar">
+    <nav class="tabs" id="tabs"></nav>
+    <input class="search" id="search" type="search" placeholder="Поиск по разделу…">
+  </div>
+  <div class="layout">
+    <aside class="sidebar"><div class="side-title" id="sideTitle">Категории</div><div class="category-list" id="categories"></div></aside>
+    <section class="content">
+      <div class="content-top"><div><div class="eyebrow" id="sectionEyebrow">Библиотека знаний</div><h2 id="heading">Спирты</h2><div class="content-intro" id="intro">Изучайте происхождение, сырьё, географию, стили и особенности основных категорий напитков.</div></div><div class="count" id="count">17</div></div>
+      <div class="cards" id="cards"></div>
+      <div class="article-detail" id="detail"><h3 id="detailTitle"></h3><p id="detailText"></p></div>
+    </section>
+  </div>
+</main>
+<footer><span>SPIRIT ATLAS · ЛИЧНАЯ РАБОЧАЯ БАЗА</span><span>Образование · Культура · Ответственное отношение</span></footer>
+<script>
+const data={
+"Спирты":{
+intro:"Каталог категорий: происхождение, сырьё, основные стили, география, производство и органолептические характеристики.",
+items:["Водка","Джин","Агавовые","Ром","Виски американский","Виски ирландский","Виски шотландский","Виски японский","Виски канадский","Бренди","Херес","Портвейн","Мадера","Марсала","Мистель","Ликёры","Азиатский алкоголь"]},
+"Производство":{
+intro:"Ключевые этапы и методы создания напитков — от подготовки сырья до формирования характера готового продукта.",
+items:["Дистилляция","Мацерация","Ферментация","Выдержка"]},
+"История смешанных напитков":{
+intro:"Хронология коктейльной культуры, происхождение классических смешанных напитков, барные традиции и ключевые фигуры.",
+items:["Истоки коктейльной культуры","XIX век и первые барменские книги","Золотой век коктейлей","Сухой закон и его влияние","Возрождение коктейльной культуры","Современная миксология"]},
+"Книги":{
+intro:"Библиотека профессиональной литературы: история, техника, справочники, рецептуры и исследования напитков.",
+items:["Классические барные книги","Энциклопедии и справочники","Технология и производство","История напитков","Современная миксология"]}
+};
+let activeTab="Спирты",activeItem=data[activeTab].items[0];
+const tabs=document.getElementById("tabs"),cats=document.getElementById("categories"),cards=document.getElementById("cards"),search=document.getElementById("search");
+function renderTabs(){tabs.innerHTML="";Object.keys(data).forEach((name)=>{let b=document.createElement("button");b.className="tab"+(name===activeTab?" active":"");b.textContent=name;b.onclick=()=>{activeTab=name;activeItem=data[name].items[0];search.value="";render()};tabs.appendChild(b)})}
+function render(){
+renderTabs();document.getElementById("sideTitle").textContent=activeTab==="Спирты"?"Категории спиртов":"Разделы";document.getElementById("heading").textContent=activeTab;document.getElementById("intro").textContent=data[activeTab].intro;document.getElementById("sectionEyebrow").textContent="Библиотека знаний / "+activeTab;
+cats.innerHTML="";data[activeTab].items.forEach((item,i)=>{let b=document.createElement("button");b.className="category"+(item===activeItem?" active":"");b.innerHTML="<span>"+item+"</span><small>"+String(i+1).padStart(2,"0")+"</small>";b.onclick=()=>{activeItem=item;renderCards()};cats.appendChild(b)});
+document.getElementById("count").textContent=String(data[activeTab].items.length).padStart(2,"0");renderCards();
+}
+function renderCards(){
+[...cats.children].forEach((b,i)=>b.classList.toggle("active",data[activeTab].items[i]===activeItem));
+let q=search.value.toLowerCase().trim();let items=data[activeTab].items.filter(x=>x.toLowerCase().includes(q));
+cards.innerHTML="";items.forEach((item,i)=>{let a=document.createElement("article");a.className="article";a.innerHTML='<div class="tag">'+activeTab+' · '+String(i+1).padStart(2,"0")+'</div><h3>'+item+'</h3><p>Открыть тематическую страницу и изучить основные сведения, терминологию и справочные материалы.</p>';a.onclick=()=>{activeItem=item;document.getElementById("detailTitle").textContent=item;document.getElementById("detailText").textContent="Здесь будет размещена ваша рабочая статья: история категории, происхождение и сырьё, основные стили, география, технология производства, классификация, ключевые термины и профессиональные заметки. Этот демонстрационный шаблон готов к наполнению вашими материалами.";document.getElementById("detail").classList.add("open");[...cats.children].forEach((b,j)=>b.classList.toggle("active",data[activeTab].items[j]===item))};cards.appendChild(a)});
+if(!items.length)cards.innerHTML='<div class="empty">Ничего не найдено. Попробуйте изменить запрос.</div>';
+}
+search.addEventListener("input",renderCards);render();
+</script>
+</body></html>
